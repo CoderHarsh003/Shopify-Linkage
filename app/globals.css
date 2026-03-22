@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Base */
+  --color-bg:          #FFFDF5;
+  --color-surface:     #FFFFFF;
+  --color-border:      #000000;
+  --color-text:        #0A0A0A;
+  --color-text-muted:  #555555;
+
+  /* Accent Colors */
+  --color-yellow:      #FFE033;
+  --color-lime:        #C8F135;
+  --color-coral:       #FF6B6B;
+  --color-sky:         #A8D8FF;
+  --color-lavender:    #D4BFFF;
+
+  /* Brutalist Shadows */
+  --shadow-sm:   3px 3px 0px #000;
+  --shadow-md:   4px 4px 0px #000;
+  --shadow-lg:   6px 6px 0px #000;
+  --shadow-xl:   8px 8px 0px #000;
+
+  /* Borders */
+  --border-width: 2px;
+  --border:       2px solid #000000;
+  --border-thick: 3px solid #000000;
+
+  /* Radius */
+  --radius-none: 0px;
+  --radius-pill: 999px;
+  --radius-sm:   4px;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reusable component classes */
+.brutal-card {
+  background: var(--color-surface);
+  border: var(--border-thick);
+  border-radius: 0;
+  box-shadow: var(--shadow-md);
+}
+
+.brutal-card-interactive {
+  background: var(--color-surface);
+  border: var(--border-thick);
+  border-radius: 0;
+  box-shadow: var(--shadow-md);
+  transition: all 0.1s ease;
+  cursor: pointer;
+}
+
+.brutal-card-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.brutal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: var(--border-thick);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 0;
+  padding: 10px 20px;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: all 0.08s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brutal-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.brutal-btn-primary {
+  background: #000;
+  color: #fff;
+}
+
+.brutal-btn-accent {
+  background: var(--color-yellow);
+  color: #000;
+}
+
+.brutal-btn-ghost {
+  background: #fff;
+  color: #000;
+}
+
+.brutal-btn-ghost:hover {
+  background: var(--color-lavender);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.brutal-btn-danger {
+  background: var(--color-coral);
+  color: #000;
+}
+
+/* Table styles */
+.brutal-table {
+  width: 100%;
+  border: var(--border-thick);
+  border-collapse: collapse;
+}
+
+.brutal-table th {
+  background: #000;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  text-align: left;
+}
+
+.brutal-table td {
+  padding: 12px 16px;
+  border-bottom: 1.5px solid #000;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.brutal-table tr:last-child td {
+  border-bottom: none;
+}
+
+.brutal-table tr:hover td {
+  background: #FFFBE0;
+}
+
+/* Input styles */
+.brutal-input {
+  width: 100%;
+  background: #fff;
+  border: var(--border-thick);
+  border-radius: 0;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-text);
+  outline: none;
+  transition: box-shadow 0.1s ease;
+}
+
+.brutal-input:focus {
+  box-shadow: var(--shadow-md);
+}
+
+.brutal-input.error {
+  border-color: var(--color-coral);
+  box-shadow: 4px 4px 0px var(--color-coral);
+}
+
+/* Badge */
+.brutal-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid #000;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+
+/* Sidebar active state */
+.sidebar-item-active {
+  background: var(--color-yellow);
+  color: #000;
+  border-left: 4px solid #000;
+}
+
+/* Section divider */
+.section-divider {
+  border-top: 3px solid #000;
+  margin: 32px 0;
+}
+
+/* Monospace text */
+.text-mono {
+  font-family: var(--font-mono);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #000;
+}
