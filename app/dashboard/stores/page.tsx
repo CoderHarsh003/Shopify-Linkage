@@ -69,28 +69,34 @@ export default function StoresPage() {
       const data = await res.json();
       if (data.valid) {
         setShopName(data.shop_name);
-        setStep(3);
+        // Automatically proceed to connect after successful verification
+        handleConnect(data.shop_name);
       } else {
         setConnectError(data.error || "Invalid token or domain");
+        setConnecting(false);
       }
     } catch {
       setConnectError("Network error. Please try again.");
+      setConnecting(false);
     }
-    setConnecting(false);
   }
 
-  async function handleConnect() {
+  async function handleConnect(verifiedShopName: string) {
     setConnecting(true);
     setConnectError("");
     try {
       const res = await fetch("/api/shopify/connect", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ shop_domain: shopDomain, access_token: accessToken, shop_name: shopName }),
+        body: JSON.stringify({ 
+          shop_domain: shopDomain, 
+          access_token: accessToken, 
+          shop_name: verifiedShopName 
+        }),
       });
       const data = await res.json();
       if (data.success) {
-        addToast("Store connected! Syncing orders…", "success");
+        addToast("Store connected! Initial sync started.", "success");
         setConnectOpen(false);
         setStep(1);
         setShopDomain("");
